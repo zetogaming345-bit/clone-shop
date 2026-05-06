@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Clone</title>
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  color: #333;
+}
+
+/* Top bar */
+.topbar {
+  background: #222;
+  color: #fff;
+  padding: 6px 40px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 30px;
+  font-size: 0.85em;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+}
+
+.logo-en {
+  font-size: 1.3em;
+  color: #222;
+}
+
+.logo-kh {
+  font-size: 1em;
+  color: #666;
+}
+
+.search-bar input {
+  padding: 10px;
+  width: 400px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Navigation */
+.navbar {
+  background: #0066cc; /* blue bar */
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.navbar li {
+  position: relative;
+}
+
+.navbar a {
+  display: block;
+  padding: 14px 28px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95em;
+}
+
+.navbar a:hover {
+  background: #004c99;
+}
+
+/* Dropdown directly below Categories */
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;   /* directly below Categories */
+  left: 0;
+  background: #fff;
+  min-width: 220px;
+  border: 1px solid #ddd;
+  z-index: 1000;
+}
+
+.dropdown li a {
+  color: #333;
+  padding: 10px 15px;
+  display: block;
+}
+
+.dropdown li a:hover {
+  background: #f2f2f2;
+}
+
+.categories:hover .dropdown {
+  display: block;
+}
+
+/* Banner */
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px;
+  margin: 20px 40px;
+  background: #eee;
+  border: 1px solid #ddd;
+}
+
+.banner-text h1 {
+  font-size: 2em;
+  margin: 0 0 10px 0;
+  color: #222;
+}
+
+.banner-text p {
+  font-size: 1.1em;
+  color: #555;
+}
+
+.banner-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  background: #f3f4f6;
+}
+
+/* SECTION BOX */
+.section {
+  width: 90%;
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* HEADER */
+.section-header {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  color: #3b6fcf;
+}
+
+.section-header a {
+  position: absolute;
+  right: 0;
+  color: #3b6fcf;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* PRODUCTS */
+.products {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.card {
+  width: 180px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  background: white;
+  transition: 0.3s;
+}
+
+.card img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+}
+
+.card p {
+  font-size: 14px;
+  margin: 10px 0 5px;
+}
+
+.price {
+  font-weight: bold;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* CATEGORIES */
+.categories {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.cat {
+  width: 110px;
+}
+
+.cat img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #f1f1f1;
+  padding: 10px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.cat p {
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Top Info Bar -->
+  <div class="topbar">
+    <span>📞 +85517935151</span>
+    <span>USD $</span>
+    <span>English</span>
+    <span>🛒 My cart $0.00</span>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-en">NIKA Phone Shop</span>
+      <span class="logo-kh">នីកា ហ្វូន</span>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search for items...">
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <ul>
+      <li class="categories">
+        <a href="#">Categories</a>
+        <ul class="dropdown">
+          <li><a href="#">Smart Phone</a></li>
+          <li><a href="#">iPad & Tablet</a></li>
+          <li><a href="#">Smart Watch</a></li>
+          <li><a href="#">Computer</a></li>
+          <li><a href="#">Home Appliances</a></li>
+          <li><a href="#">Apple Accessories</a></li>
+          <li><a href="#">Phone Accessories</a></li>
+          <li><a href="#">PC Accessories</a></li>
+          <li><a href="#">View All</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Brand</a></li>
+      <li><a href="#">Discounted Products</a></li>
+      <li><a href="#">All Shops</a></li>
+    </ul>
+  </nav>
+  <!-- Banner -->
+  <section class="banner">
+    <div class="banner-image">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\iphone 17 banner.webp" alt="Galaxy Buds4">
+    </div>
+  </section>
+</body>
+
+<!-- FEATURED PRODUCTS -->
+<div class="section">
+  <div class="section-header">
+    <h2>Featured Products</h2>
+    <a href="#">View All ></a>
+  </div>
+
+  <div class="products">
+
+    <div class="card">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\Samsung Galaxy.jpg">
+      <p>Samsung Galaxy Z</p>
+      <div class="price">$1,000.00</div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\Samsung 1.jpg">
+      <p>Samsung Z Flip</p>
+      <div class="price">$900.00</div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\Google Pixel 9a.jpg">
+      <p>Google Pixel 9a</p>
+      <div class="price">$495.00</div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\Iphone 17 pro max.webp">
+      <p>Iphone 17 Pro max</p>
+      <div class="price">$1,298.00</div>
+    </div>
+
+    <div class="card">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\apple watch ultra 3.jpg">
+      <p>Apple Watch Ultra 3</p>
+      <div class="price">$1,315.00</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <div class="section-header">
+    <h2 style="color:black;">Categories</h2>
+    <a href="#">View All ></a>
+  </div>
+
+  <div class="categories">
+
+    <div class="cat">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\smart phone.webp">
+      <p>Smart Phone</p>
+    </div>
+
+    <div class="cat">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\ipad and tablet.jpg">
+      <p>iPad & Tablet</p>
+    </div>
+
+    <div class="cat">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\smart watch.jpg">
+      <p>Smart Watch</p>
+    </div>
+
+    <div class="cat">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\Laptop.jpg">
+      <p>Laptop</p>
+    </div>
+
+    <div class="cat">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\Home Appliance.webp">
+      <p>Home Appliance</p>
+    </div>
+
+    <div class="cat">
+      <img src="C:\Users\M\OneDrive\Pictures\Saved Pictures\Airpod pro.webp">
+      <p>Accessories</p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html> 
